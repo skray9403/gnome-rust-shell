@@ -3,61 +3,76 @@ window.rs-window {
     background-color: transparent;
 }
 
-/* Alcove / Droppy top-edge attached notch surface */
-.rs-notch-top {
-    background-color: #141414;
-    color: #f2f2f7;
-    border-left: 1px solid #2f2f2f;
-    border-right: 1px solid #2f2f2f;
-    border-bottom: 1px solid #2f2f2f;
+/* Top-center drooping Alcove notch (Spotlight) */
+.rs-droop-top {
+    background-color: #1c1c20;
+    color: #f6f6f8;
+    border-left: 1px solid #36363e;
+    border-right: 1px solid #36363e;
+    border-bottom: 1px solid #36363e;
     border-top: none;
-    border-radius: 0px 0px 24px 24px;
+    border-radius: 0px 0px 26px 26px;
     padding: 14px 16px 16px 16px;
 }
 
-/* Corner-restored floating window when expanded from bottom-right Orb */
-.rs-surface-corner {
-    background-color: #141414;
-    color: #f2f2f7;
-    border: 1px solid #2f2f2f;
-    border-radius: 22px;
-    padding: 12px 14px;
-}
-
-/* Alcove / Droppy top-edge HUD capsule */
-.rs-pill-top {
-    background-color: #141414;
-    color: #f2f2f7;
-    border-left: 1px solid #2f2f2f;
-    border-right: 1px solid #2f2f2f;
-    border-bottom: 1px solid #2f2f2f;
+/* Top-right corner drooping Control Center */
+.rs-droop-top-right {
+    background-color: #1c1c20;
+    color: #f6f6f8;
+    border-left: 1px solid #36363e;
+    border-bottom: 1px solid #36363e;
     border-top: none;
-    border-radius: 0px 0px 20px 20px;
-    padding: 6px 16px 8px 16px;
+    border-right: none;
+    border-radius: 0px 0px 0px 28px;
+    padding: 14px 16px 16px 16px;
 }
 
-/* Bottom-edge attached Dock */
-.rs-dock-bottom {
-    background-color: #141414;
-    border-left: 1px solid #2f2f2f;
-    border-right: 1px solid #2f2f2f;
-    border-top: 1px solid #2f2f2f;
+/* Bottom-right corner drooping Spotlight (restored from Orb) */
+.rs-droop-bottom-right {
+    background-color: #1c1c20;
+    color: #f6f6f8;
+    border-left: 1px solid #36363e;
+    border-top: 1px solid #36363e;
+    border-right: none;
     border-bottom: none;
-    border-radius: 22px 22px 0px 0px;
+    border-radius: 26px 0px 0px 0px;
+    padding: 14px 16px 14px 16px;
+}
+
+/* Top-center HUD capsule */
+.rs-pill-top {
+    background-color: #1c1c20;
+    color: #f6f6f8;
+    border-left: 1px solid #36363e;
+    border-right: 1px solid #36363e;
+    border-bottom: 1px solid #36363e;
+    border-top: none;
+    border-radius: 0px 0px 22px 22px;
+    padding: 7px 16px 9px 16px;
+}
+
+/* Bottom-center drooping Dock */
+.rs-dock-bottom {
+    background-color: #1c1c20;
+    border-left: 1px solid #36363e;
+    border-right: 1px solid #36363e;
+    border-top: 1px solid #36363e;
+    border-bottom: none;
+    border-radius: 24px 24px 0px 0px;
     padding: 8px 14px 6px 14px;
 }
 
 .rs-dock-sep {
-    background-color: #2f2f2f;
+    background-color: #36363e;
     min-width: 1px;
-    margin: 8px 6px;
+    margin: 8px 5px;
 }
 
-/* Bottom-right hover-reactive Orb */
+/* Bottom-right Orb */
 .rs-orb-btn {
-    background-color: #141414;
-    color: #f2f2f7;
-    border: 1.5px solid #3a3a3e;
+    background-color: #1c1c20;
+    color: #f6f6f8;
+    border: 1.5px solid #36363e;
     border-radius: 999px;
     min-width: 48px;
     min-height: 48px;
@@ -65,21 +80,17 @@ window.rs-window {
     transition: all 140ms ease-out;
 }
 
-.rs-orb-btn:hover {
-    background-color: #202024;
-    border-color: #8ab4f8;
-}
-
+.rs-orb-btn:hover,
 .rs-orb-btn.loading {
-    border-color: #8ab4f8;
-    background-color: #1b2230;
+    background-color: #26262c;
+    border-color: #3584e4;
 }
 
-/* Quick Settings Header & Tiles */
+/* Control Center (macOS Bento x Adwaita Matte Dark) */
 .rs-qs-header-pill {
-    background-color: #1d1d1f;
-    color: #f2f2f7;
-    border: 1px solid #2f2f2f;
+    background-color: #26262c;
+    color: #f6f6f8;
+    border: 1px solid #36363e;
     border-radius: 999px;
     padding: 5px 12px;
     font-size: 12px;
@@ -87,69 +98,100 @@ window.rs-window {
 }
 
 .rs-qs-circle-btn {
-    background-color: #1d1d1f;
-    color: #f2f2f7;
-    border: 1px solid #2f2f2f;
+    background-color: #26262c;
+    color: #f6f6f8;
+    border: 1px solid #36363e;
     border-radius: 999px;
-    min-width: 32px;
-    min-height: 32px;
+    min-width: 31px;
+    min-height: 31px;
     padding: 0;
     transition: all 120ms ease-out;
 }
 
 .rs-qs-circle-btn:hover {
-    background-color: #2a2a2e;
-    border-color: #8ab4f8;
+    background-color: #35353d;
+    border-color: #62a0ea;
 }
 
-.rs-qs-primary-tile {
-    background-color: #1d1d1f;
-    color: #f2f2f7;
-    border: 1px solid #2f2f2f;
+.rs-bento-card {
+    background-color: #26262c;
+    border: 1px solid #32323a;
     border-radius: 16px;
-    padding: 10px 12px;
+    padding: 10px;
+}
+
+.rs-conn-btn {
+    background-color: transparent;
+    color: #f6f6f8;
+    border: none;
+    border-radius: 11px;
+    padding: 5px 6px;
     transition: all 120ms ease-out;
 }
 
-.rs-qs-primary-tile:hover {
-    background-color: #242428;
-    border-color: #3f3f46;
+.rs-conn-btn:hover {
+    background-color: #32323a;
 }
 
-.rs-qs-primary-tile.active {
-    background-color: #8ab4f8;
-    color: #111113;
-    border-color: #8ab4f8;
+.rs-conn-icon {
+    background-color: #35353d;
+    color: #a1a1aa;
+    border-radius: 999px;
+    min-width: 32px;
+    min-height: 32px;
+}
+
+.rs-conn-btn.active .rs-conn-icon {
+    background-color: #3584e4;
+    color: #ffffff;
 }
 
 .rs-qs-primary-title {
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
 }
 
 .rs-qs-primary-sub {
     font-size: 11px;
-    opacity: 0.78;
+    color: #a1a1aa;
+}
+
+.rs-qs-wide-tile {
+    background-color: #26262c;
+    color: #f6f6f8;
+    border: 1px solid #32323a;
+    border-radius: 16px;
+    padding: 10px 12px;
+    transition: all 120ms ease-out;
+}
+
+.rs-qs-wide-tile:hover {
+    background-color: #32323a;
+}
+
+.rs-qs-wide-tile.active {
+    background-color: #3584e4;
+    color: #ffffff;
+    border-color: #3584e4;
 }
 
 .rs-qs-mini-tile {
-    background-color: #1d1d1f;
-    color: #e5e5ea;
-    border: 1px solid #2f2f2f;
-    border-radius: 16px;
-    padding: 10px 6px;
+    background-color: #26262c;
+    color: #f6f6f8;
+    border: 1px solid #32323a;
+    border-radius: 15px;
+    padding: 9px 6px;
     transition: all 120ms ease-out;
 }
 
 .rs-qs-mini-tile:hover {
-    background-color: #242428;
-    border-color: #3f3f46;
+    background-color: #32323a;
 }
 
 .rs-qs-mini-tile.active {
-    background-color: #8ab4f8;
-    color: #111113;
-    border-color: #8ab4f8;
+    background-color: #3584e4;
+    color: #ffffff;
+    border-color: #3584e4;
 }
 
 .rs-qs-mini-label {
@@ -157,47 +199,59 @@ window.rs-window {
     font-weight: 600;
 }
 
-/* Tactile Pill Sliders */
+.rs-slider-card {
+    background-color: #26262c;
+    border: 1px solid #32323a;
+    border-radius: 16px;
+    padding: 9px 12px;
+}
+
+.rs-slider-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #f6f6f8;
+}
+
 scale.rs-slider trough {
-    min-height: 12px;
+    min-height: 11px;
     border-radius: 999px;
-    background-color: #1d1d1f;
-    border: 1px solid #2f2f2f;
+    background-color: #141418;
+    border: 1px solid #32323a;
 }
 
 scale.rs-slider highlight {
-    min-height: 12px;
+    min-height: 11px;
     border-radius: 999px;
-    background-color: #8ab4f8;
+    background-color: #3584e4;
 }
 
 scale.rs-slider slider {
-    min-width: 18px;
-    min-height: 18px;
+    min-width: 17px;
+    min-height: 17px;
     border-radius: 999px;
-    background-color: #f2f2f7;
-    border: 2px solid #8ab4f8;
+    background-color: #f6f6f8;
+    border: 2px solid #3584e4;
 }
 
 /* Spotlight */
 .rs-search-entry {
-    background-color: #1d1d1f;
+    background-color: #141418;
     color: #ffffff;
-    border: 1px solid #2f2f2f;
+    border: 1px solid #36363e;
     border-radius: 14px;
     padding: 9px 14px;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 500;
 }
 
 .rs-search-entry:focus {
-    border-color: #8ab4f8;
+    border-color: #3584e4;
 }
 
 .rs-icon-btn {
-    background-color: #1d1d1f;
-    color: #d1d1d6;
-    border: 1px solid #2f2f2f;
+    background-color: #26262c;
+    color: #f6f6f8;
+    border: 1px solid #36363e;
     border-radius: 12px;
     padding: 6px 10px;
     font-size: 12px;
@@ -205,15 +259,14 @@ scale.rs-slider slider {
 }
 
 .rs-icon-btn:hover {
-    background-color: #2a2a2e;
-    border-color: #8ab4f8;
-    color: #ffffff;
+    background-color: #35353d;
+    border-color: #62a0ea;
 }
 
 .rs-mode-btn {
-    background-color: #1d1d1f;
-    color: #a1a1a6;
-    border: 1px solid #2a2a2d;
+    background-color: #26262c;
+    color: #a1a1aa;
+    border: 1px solid #32323a;
     border-radius: 999px;
     padding: 4px 12px;
     font-size: 12px;
@@ -221,13 +274,13 @@ scale.rs-slider slider {
 }
 
 .rs-mode-btn.active {
-    background-color: #8ab4f8;
-    color: #111113;
-    border-color: #8ab4f8;
+    background-color: #3584e4;
+    color: #ffffff;
+    border-color: #3584e4;
 }
 
 .rs-section-header {
-    color: #8e8e93;
+    color: #8e8e98;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.6px;
@@ -249,23 +302,23 @@ list.rs-list > row {
 
 list.rs-list > row:selected,
 list.rs-list > row:hover {
-    background-color: #242428;
+    background-color: #2a2a32;
 }
 
 .rs-row-title {
-    color: #f5f5f7;
-    font-size: 14px;
+    color: #f6f6f8;
+    font-size: 13.5px;
     font-weight: 600;
 }
 
 .rs-row-sub {
-    color: #98989d;
-    font-size: 12px;
+    color: #a1a1aa;
+    font-size: 11.5px;
 }
 
 .rs-badge {
-    background-color: #26262a;
-    color: #d1d1d6;
+    background-color: #26262c;
+    color: #d4d4d8;
     border-radius: 999px;
     padding: 2px 8px;
     font-size: 11px;
@@ -275,16 +328,16 @@ list.rs-list > row:hover {
 /* Dock Buttons & Running Pill Dash */
 .rs-dock-btn {
     background-color: transparent;
-    color: #f2f2f7;
+    color: #f6f6f8;
     border: 1px solid transparent;
-    border-radius: 14px;
+    border-radius: 13px;
     padding: 6px 8px;
     transition: all 120ms ease-out;
 }
 
 .rs-dock-btn:hover {
-    background-color: #242428;
-    border-color: #3a3a3e;
+    background-color: #2c2c34;
+    border-color: #3e3e48;
 }
 
 .rs-dot {
@@ -296,7 +349,7 @@ list.rs-list > row:hover {
 }
 
 .rs-dot.running {
-    background-color: #8ab4f8;
+    background-color: #62a0ea;
 }
 
 /* HUD */
@@ -307,19 +360,19 @@ list.rs-list > row:hover {
 }
 
 .rs-hud-status {
-    color: #a1a1a6;
+    color: #a1a1aa;
     font-size: 11px;
 }
 
 progressbar.rs-progress trough {
     min-height: 4px;
     border-radius: 999px;
-    background-color: #2a2a2e;
+    background-color: #2c2c34;
 }
 
 progressbar.rs-progress progress {
     min-height: 4px;
     border-radius: 999px;
-    background-color: #8ab4f8;
+    background-color: #3584e4;
 }
 "#;

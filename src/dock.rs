@@ -7,6 +7,7 @@ use gtk4::prelude::*;
 use gtk4::{Align, Application, ApplicationWindow, Box as GtkBox, Button, Image, Orientation, Separator};
 
 use crate::apps::AppItem;
+use crate::fillet::{make_fillet, FilletCorner};
 
 #[derive(Clone)]
 pub struct DockWindow {
@@ -29,11 +30,14 @@ impl DockWindow {
             .build();
         window.add_css_class("rs-window");
 
+        // Outer horizontal wrapper with concave bottom-left and bottom-right flowing fillets
+        let outer = GtkBox::new(Orientation::Horizontal, 0);
+        outer.set_valign(Align::End);
+
         let bar = GtkBox::new(Orientation::Horizontal, 6);
         bar.add_css_class("rs-dock-bottom");
-        bar.set_valign(Align::Center);
+        bar.set_valign(Align::End);
 
-        // Spotlight trigger button
         let spot_btn = Button::new();
         spot_btn.add_css_class("rs-dock-btn");
         spot_btn.set_tooltip_text(Some("Spotlight Search"));
@@ -47,7 +51,6 @@ impl DockWindow {
         sep1.add_css_class("rs-dock-sep");
         bar.append(&sep1);
 
-        // Read GNOME favorite apps
         let fav_ids: Vec<String> = gio::Settings::new("org.gnome.shell")
             .strv("favorite-apps")
             .into_iter()
@@ -99,17 +102,19 @@ impl DockWindow {
         sep2.add_css_class("rs-dock-sep");
         bar.append(&sep2);
 
-        // Quick Settings trigger button
         let qs_btn = Button::new();
         qs_btn.add_css_class("rs-dock-btn");
-        qs_btn.set_tooltip_text(Some("Quick Settings"));
+        qs_btn.set_tooltip_text(Some("Control Center"));
         let qs_ic = Image::from_icon_name("emblem-system-symbolic");
         qs_ic.set_pixel_size(24);
         qs_btn.set_child(Some(&qs_ic));
         qs_btn.connect_clicked(move |_| on_qs());
         bar.append(&qs_btn);
 
-        window.set_child(Some(&bar));
+        outer.append(&make_fillet(FilletCorner::BottomLeft, 18));
+        outer.append(&bar);
+        outer.append(&make_fillet(FilletCorner::BottomRight, 18));
+        window.set_child(Some(&outer));
 
         Self { window, dots }
     }

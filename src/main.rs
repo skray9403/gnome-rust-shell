@@ -1,5 +1,6 @@
 mod apps;
 mod dock;
+mod fillet;
 mod hud;
 mod orb;
 mod quick_settings;

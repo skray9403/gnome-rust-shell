@@ -149,7 +149,7 @@ impl SpotlightWindow {
         window.add_css_class("rs-window");
 
         let root = GtkBox::new(Orientation::Vertical, 10);
-        root.add_css_class("rs-notch-top");
+        root.add_css_class("rs-droop-top");
 
         let search_row = GtkBox::new(Orientation::Horizontal, 8);
         let entry = Entry::new();
@@ -197,7 +197,11 @@ impl SpotlightWindow {
             .build();
         root.append(&results_scroll);
 
-        window.set_child(Some(&root));
+        let outer = GtkBox::new(Orientation::Horizontal, 0);
+        outer.append(&make_fillet(FilletCorner::TopLeft, 18));
+        outer.append(&root);
+        outer.append(&make_fillet(FilletCorner::TopRight, 18));
+        window.set_child(Some(&outer));
 
         let on_orb: Rc<RefCell<Option<Box<dyn Fn()>>>> = Rc::new(RefCell::new(None));
         let this = Self {
@@ -294,8 +298,8 @@ impl SpotlightWindow {
     pub fn collapse_to_orb(&self) { self.window.set_visible(false); if let Some(cb) = self.on_orb.borrow().as_ref() { cb(); } }
     pub fn restore_in_corner(&self) {
         self.window.set_title(Some("gnome-rust-shell:spotlight-corner"));
-        self.root_box.remove_css_class("rs-notch-top");
-        self.root_box.add_css_class("rs-surface-corner");
+        self.root_box.remove_css_class("rs-droop-top");
+        self.root_box.add_css_class("rs-droop-bottom-right");
         self.window.present();
         self.entry.grab_focus();
     }
@@ -306,8 +310,8 @@ impl SpotlightWindow {
             return;
         }
         self.window.set_title(Some("gnome-rust-shell:spotlight"));
-        self.root_box.remove_css_class("rs-surface-corner");
-        self.root_box.add_css_class("rs-notch-top");
+        self.root_box.remove_css_class("rs-droop-bottom-right");
+        self.root_box.add_css_class("rs-droop-top");
         self.entry.set_text("");
         self.set_mode(mode);
         self.window.present();

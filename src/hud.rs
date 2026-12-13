@@ -1,3 +1,4 @@
+use crate::fillet::{make_fillet, FilletCorner};
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -66,7 +67,11 @@ impl HudWindow {
 
         pill.append(&icon);
         pill.append(&text_col);
-        window.set_child(Some(&pill));
+        let outer = GtkBox::new(Orientation::Horizontal, 0);
+        outer.append(&make_fillet(FilletCorner::TopLeft, 16));
+        outer.append(&pill);
+        outer.append(&make_fillet(FilletCorner::TopRight, 16));
+        window.set_child(Some(&outer));
 
         Self {
             window,
