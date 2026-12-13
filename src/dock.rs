@@ -4,7 +4,7 @@ use std::rc::Rc;
 
 use gtk4::gio;
 use gtk4::prelude::*;
-use gtk4::{Align, Application, ApplicationWindow, Box as GtkBox, Button, Image, Orientation};
+use gtk4::{Align, Application, ApplicationWindow, Box as GtkBox, Button, Image, Orientation, Separator};
 
 use crate::apps::AppItem;
 
@@ -33,15 +33,19 @@ impl DockWindow {
         bar.add_css_class("rs-dock-bottom");
         bar.set_valign(Align::Center);
 
-        // Spotlight button
+        // Spotlight trigger button
         let spot_btn = Button::new();
         spot_btn.add_css_class("rs-dock-btn");
-        spot_btn.set_tooltip_text(Some("Spotlight"));
+        spot_btn.set_tooltip_text(Some("Spotlight Search"));
         let spot_ic = Image::from_icon_name("system-search-symbolic");
-        spot_ic.set_pixel_size(28);
+        spot_ic.set_pixel_size(24);
         spot_btn.set_child(Some(&spot_ic));
         spot_btn.connect_clicked(move |_| on_spotlight());
         bar.append(&spot_btn);
+
+        let sep1 = Separator::new(Orientation::Vertical);
+        sep1.add_css_class("rs-dock-sep");
+        bar.append(&sep1);
 
         // Read GNOME favorite apps
         let fav_ids: Vec<String> = gio::Settings::new("org.gnome.shell")
@@ -61,15 +65,18 @@ impl DockWindow {
             btn.add_css_class("rs-dock-btn");
             btn.set_tooltip_text(Some(&item.name));
 
-            let col = GtkBox::new(Orientation::Vertical, 2);
+            let col = GtkBox::new(Orientation::Vertical, 3);
             col.set_halign(Align::Center);
+            col.set_valign(Align::Center);
 
             let img = if let Some(gicon) = item.app_info.icon() {
                 Image::from_gicon(&gicon)
-            } else {
+            } else if !item.icon_name.is_empty() {
                 Image::from_icon_name(&item.icon_name)
+            } else {
+                Image::from_icon_name("application-x-executable-symbolic")
             };
-            img.set_pixel_size(36);
+            img.set_pixel_size(34);
 
             let dot = GtkBox::new(Orientation::Horizontal, 0);
             dot.add_css_class("rs-dot");
@@ -88,12 +95,16 @@ impl DockWindow {
             bar.append(&btn);
         }
 
-        // Quick Settings button
+        let sep2 = Separator::new(Orientation::Vertical);
+        sep2.add_css_class("rs-dock-sep");
+        bar.append(&sep2);
+
+        // Quick Settings trigger button
         let qs_btn = Button::new();
         qs_btn.add_css_class("rs-dock-btn");
         qs_btn.set_tooltip_text(Some("Quick Settings"));
         let qs_ic = Image::from_icon_name("emblem-system-symbolic");
-        qs_ic.set_pixel_size(26);
+        qs_ic.set_pixel_size(24);
         qs_btn.set_child(Some(&qs_ic));
         qs_btn.connect_clicked(move |_| on_qs());
         bar.append(&qs_btn);
@@ -111,8 +122,8 @@ impl DockWindow {
         }
     }
 
-    pub fn update_running(&self, running_ids: &[String]) {
-        let running: HashSet<&str> = running_ids.iter().map(|s| s.as_str()).collect();
+    pub fn update_running(&self, app_ids: &[String]) {
+        let running: HashSet<&str> = app_ids.iter().map(|s| s.as_str()).collect();
         for (id, dot) in self.dots.borrow().iter() {
             if running.contains(id.as_str()) {
                 dot.add_css_class("running");

@@ -1,0 +1,6 @@
+.panel-button:hover,
+.panel-button:active,
+.panel-button:checked {
+    background-color: #242428;
+    border-radius: 10px;
+}
