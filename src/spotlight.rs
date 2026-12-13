@@ -1,3 +1,4 @@
+use crate::fillet::{make_fillet, FilletCorner};
 use std::cell::RefCell;
 use std::process::Command;
 use std::rc::Rc;
