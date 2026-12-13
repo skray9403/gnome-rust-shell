@@ -1,0 +1,27 @@
+name: Build gnome-rust-shell (Fedora)
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:latest
+    steps:
+      - name: Install Fedora Rust + GTK4 toolchain
+        run: |
+          dnf install -y --setopt=install_weak_deps=False \
+            git rust cargo gcc pkgconf-pkg-config gtk4-devel
+      - uses: actions/checkout@v4
+      - name: Build release binary
+        run: cargo build --release
+      - name: Package artifact
+        run: |
+          mkdir -p dist
+          cp target/release/gnome-rust-shell dist/
+          ls -lh dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gnome-rust-shell-fedora-x86_64
+          path: dist/

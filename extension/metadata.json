@@ -1,0 +1,7 @@
+{
+  "uuid": "rust-shell-bridge@gnome.local",
+  "name": "Rust Shell Wayland Bridge",
+  "description": "Thin GNOME Shell 51 positioning, window-state, and hotkey bridge for out-of-process gnome-rust-shell GTK4 surfaces.",
+  "shell-version": ["50", "51"],
+  "version": 1
+}
